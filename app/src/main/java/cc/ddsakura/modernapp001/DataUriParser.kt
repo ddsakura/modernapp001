@@ -12,7 +12,7 @@ internal object DataUriParser {
         if (data.isEmpty()) return null
 
         if (!metadata.startsWith("data:", ignoreCase = true)) return null
-        if (!metadata.contains(";base64", ignoreCase = true)) return null
+        if (!metadata.trimEnd().endsWith(";base64", ignoreCase = true)) return null
 
         val mimeType = metadata.drop("data:".length).substringBefore(";")
         if (mimeType.isBlank()) return null

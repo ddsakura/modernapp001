@@ -12,7 +12,11 @@ java {
 
 android {
     namespace = "cc.ddsakura.modernapp001"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "cc.ddsakura.modernapp001"

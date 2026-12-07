@@ -64,4 +64,14 @@ class DataUriParserTest {
     fun parse_returnsNullWhenMissingCommaSeparator() {
         assertNull(DataUriParser.parse("data:image/png;base64"))
     }
+
+    @Test
+    fun parse_returnsNullWhenBase64MarkerHasSuffix() {
+        assertNull(DataUriParser.parse("data:image/png;base64x,iVBORw0KGgo="))
+    }
+
+    @Test
+    fun parse_returnsNullWhenParametersFollowBase64Marker() {
+        assertNull(DataUriParser.parse("data:image/png;base64;foo=bar,iVBORw0KGgo="))
+    }
 }
